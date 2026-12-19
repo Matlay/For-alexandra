@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение для Александры · 20 декабря</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Montserrat (поддержка кириллицы) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FFFDFB',
+                            100: '#FFF9F5',
+                            200: '#FCE8EC',
+                            300: '#F7D9E0',
+                        },
+                        rosegold: {
+                            200: '#F3D5CF',
+                            300: '#E5B3A6',
+                            400: '#D4928B',
+                            500: '#C07A74',
+                            600: '#A8645F',
+                        },
+                        cocoa: {
+                            900: '#3D1E26',
+                            800: '#522B35',
+                            700: '#6E424D',
+                            500: '#9A727C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Нежный кремово-розовый градиентный фон */
+        body {
+            background-color: #FFF9F5;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(247, 217, 224, 0.75) 0%, transparent 48%),
+                radial-gradient(circle at 88% 82%, rgba(243, 213, 207, 0.7) 0%, transparent 50%),
+                linear-gradient(155deg, #FFF9F5 0%, #FCE8EC 52%, #F7D9E0 100%);
+            color: #3D1E26;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Холсты для фоновых лепестков/боке и праздничного конфетти */
+        #bg-canvas, #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #bg-canvas { z-index: 0; }
+        #confetti-canvas { z-index: 50; }
+
+        /* Эффект розового золота для заголовков */
+        .rosegold-text {
+            background: linear-gradient(135deg, #9F5A58 0%, #C8847E 45%, #B46A68 75%, #8A4749 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Бумажный VIP-билет */
+        .ticket-shell {
+            background: linear-gradient(170deg, rgba(255, 253, 251, 0.96) 0%, rgba(255, 243, 246, 0.94) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(229, 179, 166, 0.55);
+            box-shadow:
+                0 26px 60px -18px rgba(192, 122, 116, 0.24),
+                0 10px 28px -10px rgba(242, 184, 198, 0.35),
+                inset 0 2px 0 rgba(255, 255, 255, 0.95);
+            position: relative;
+        }
+
+        /* Тонкая внутренняя кружевная рамка цвета розового золота */
+        .ticket-inner-border {
+            border: 1.5px dashed rgba(212, 146, 139, 0.42);
+        }
+
+        /* Милые мягкие анимации для бантика и сердечек */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-4px) rotate(1deg); }
+        }
+        .animate-float-gentle {
+            animation: floatGentle 3.8s ease-in-out infinite;
+        }
+
+        @keyframes heartbeatSoft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+        .animate-heartbeat {
+            display: inline-block;
+            animation: heartbeatSoft 2.2s ease-in-out infinite;
+        }
+
+        /* Линия отрыва с фигурными вырезами по бокам */
+        .ticket-divider {
+            position: relative;
+            height: 2px;
+            margin: 1.75rem -1px;
+            background-image: linear-gradient(to right, rgba(212, 146, 139, 0.48) 50%, transparent 50%);
+            background-size: 14px 1.5px;
+            background-repeat: repeat-x;
+            background-position: center;
+        }
+
+        .ticket-notch-left,
+        .ticket-notch-right {
+            position: absolute;
+            top: 50%;
+            width: 28px;
+            height: 28px;
+            background-color: #FCE8EC;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            border: 1px solid rgba(212, 146, 139, 0.4);
+            z-index: 10;
+        }
+
+        .ticket-notch-left {
+            left: -15px;
+            box-shadow: inset -3px 0 6px rgba(138, 71, 73, 0.08);
+        }
+
+        .ticket-notch-right {
+            right: -15px;
+            box-shadow: inset 3px 0 6px rgba(138, 71, 73, 0.08);
+        }
+
+        /* Карточки игр */
+        .game-card {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(212, 146, 139, 0.28);
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .game-card:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: rgba(192, 122, 116, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -8px rgba(192, 122, 116, 0.22);
+        }
+        .game-card.selected {
+            background: linear-gradient(135deg, rgba(252, 232, 236, 0.95) 0%, rgba(255, 244, 240, 0.98) 100%);
+            border-color: #C07A74;
+            box-shadow: 0 8px 22px -8px rgba(192, 122, 116, 0.32), inset 0 0 0 1px rgba(192, 122, 116, 0.25);
+        }
+        .game-card .check-badge {
+            opacity: 0;
+            transform: scale(0.6);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .game-card.selected .check-badge {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Чипсы выбора времени */
+        .time-chip {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(212, 146, 139, 0.35);
+            color: #522B35;
+            transition: all 0.25s ease;
+        }
+        .time-chip:hover {
+            border-color: #C07A74;
+            background: #FFFFFF;
+        }
+        .time-chip.selected {
+            background: linear-gradient(135deg, #D4928B 0%, #B86F6A 100%);
+            color: #FFFDFB;
+            border-color: #B86F6A;
+            font-weight: 600;
+            box-shadow: 0 6px 16px -4px rgba(184, 111, 106, 0.45);
+        }
+
+        /* Главная кнопка розового золота */
+        .btn-rosegold {
+            background: linear-gradient(135deg, #DFA199 0%, #C47D77 52%, #AD6561 100%);
+            color: #FFFDFB;
+            box-shadow: 0 12px 26px -8px rgba(173, 101, 97, 0.5);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-rosegold::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+        }
+        .btn-rosegold:hover::after {
+            left: 145%;
+        }
+        .btn-rosegold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px -8px rgba(173, 101, 97, 0.62);
+        }
+        .btn-rosegold:active {
+            transform: translateY(0);
+        }
+
+        /* Нежная кнопка для второстепенного действия */
+        .btn-soft {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1.5px solid rgba(212, 146, 139, 0.45);
+            color: #6E424D;
+            transition: all 0.25s ease;
+        }
+        .btn-soft:hover {
+            background: #FFFFFF;
+            border-color: #C07A74;
+            color: #3D1E26;
+            box-shadow: 0 8px 20px -8px rgba(184, 111, 106, 0.25);
+            transform: translateY(-1px);
+        }
+
+        /* Плавное появление */
+        .fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Плавное раскрытие дополнительных полей */
+        .expand-box {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+        }
+        .expand-box.open {
+            max-height: 140px;
+            opacity: 1;
+            margin-top: 0.85rem;
+        }
+
+        /* Печать на подтверждённом билете */
+        .stamp-badge {
+            border: 1.5px solid rgba(192, 122, 116, 0.55);
+            background: rgba(252, 232, 236, 0.75);
+            color: #9F5A58;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-rosegold-200 selection:text-cocoa-900">
+
+    <!-- Фоновый холст: лепестки, сердечки и жемчужное боке -->
+    <canvas id="bg-canvas"></canvas>
+    <!-- Холст для праздничного конфетти -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Всплывающее уведомление (Toast) -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-3 w-[90%] max-w-sm">
+        <div class="bg-cream-50/95 border border-rosegold-400/60 text-cocoa-900 px-5 py-3 rounded-2xl shadow-xl backdrop-blur-md text-center text-sm font-medium flex items-center justify-center gap-2">
+            <span id="toast-icon">✨</span>
+            <span id="toast-text">Уведомление</span>
+        </div>
+    </div>
+
+    <!-- Основной контейнер -->
+    <main class="relative z-10 min-h-screen flex items-center justify-center px-4 py-8 sm:py-12">
+        <div class="w-full max-w-xl">
+
+            <!-- ================= ЭКРАН 1: ВЫБОР ИГРЫ И ВРЕМЕНИ ================= -->
+            <section id="selection-view" class="ticket-shell rounded-[32px] p-2 sm:p-2.5 fade-in-up">
+                <div class="ticket-inner-border rounded-[24px] px-5 py-7 sm:px-9 sm:py-9 relative overflow-hidden">
+
+                    <!-- Милые сердечки-украшения по уголкам рамки -->
+                    <span class="pointer-events-none select-none absolute top-3 left-3.5 text-rosegold-300/80 text-xs">♡</span>
+                    <span class="pointer-events-none select-none absolute top-3 right-3.5 text-rosegold-300/80 text-xs">♡</span>
+                    <span class="pointer-events-none select-none absolute bottom-3 left-3.5 text-rosegold-300/80 text-xs">✦</span>
+                    <span class="pointer-events-none select-none absolute bottom-3 right-3.5 text-rosegold-300/80 text-xs">✦</span>
+
+                    <!-- Верхняя строка билета -->
+                    <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-rosegold-600/80 mb-3 font-medium px-2">
+                        <span class="flex items-center gap-1.5">
+                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-rosegold-400"></span>
+                            VIP-приглашение • Discord Date
+                        </span>
+                        <span>20.12</span>
+                    </div>
+
+                    <!-- Милый декоративный бантик сверху -->
+                    <div class="flex justify-center mb-2 animate-float-gentle">
+                        <svg class="w-14 h-9 text-rosegold-400 drop-shadow-sm" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M32 20C25 11 11 7 8 15C5 23 19 27 32 20Z" fill="#F7D9E0" stroke="#D4928B" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M32 20C39 11 53 7 56 15C59 23 45 27 32 20Z" fill="#F7D9E0" stroke="#D4928B" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M29 22C24 27 19 32 15 36" stroke="#D4928B" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M35 22C40 27 45 32 49 36" stroke="#D4928B" stroke-width="1.8" stroke-linecap="round"/>
+                            <circle cx="32" cy="20" r="4.5" fill="#E5B3A6" stroke="#C07A74" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+
+                    <!-- Заголовок для Александры -->
+                    <header class="text-center mb-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-cream-200/90 border border-rosegold-300/60 text-cocoa-800 text-xs font-medium tracking-wide mb-3 shadow-sm">
+                            <span>🎀</span>
+                            <span>20 декабря (завтра)</span>
+                            <span>🎧</span>
+                        </div>
+                        <h1 class="font-serif text-4xl sm:text-5xl font-semibold rosegold-text leading-tight tracking-tight">
+                            Для Александры
+                        </h1>
+                        <p class="text-cocoa-700 text-lg sm:text-xl mt-2 italic font-serif">
+                            Уютный игровой вечер вдвоём в Discord <span class="animate-heartbeat not-italic text-base">💗</span>
+                        </p>
+                    </header>
+
+                    <!-- Линия отрыва -->
+                    <div class="ticket-divider">
+                        <div class="ticket-notch-left"></div>
+                        <div class="ticket-notch-right"></div>
+                    </div>
+
+                    <!-- Блок 1: Выбор игр -->
+                    <div class="mb-7">
+                        <div class="flex items-baseline justify-between mb-3.5">
+                            <h2 class="font-serif text-2xl text-cocoa-900 font-semibold">
+                                1. Во что поиграем?
+                            </h2>
+                            <span class="text-xs text-cocoa-500">можно несколько</span>
+                        </div>
+
+                        <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Карточки игр рендерятся скриптом -->
+                        </div>
+
+                        <!-- Поле для своей игры -->
+                        <div id="custom-game-box" class="expand-box">
+                            <label for="custom-game-input" class="block text-xs text-cocoa-700 font-medium mb-1.5 pl-1">
+                                Напиши название своей игры (или нескольких):
+                            </label>
+                            <input
+                                type="text"
+                                id="custom-game-input"
+                                placeholder="Например: Stardew Valley, Minecraft..."
+                                class="w-full px-4 py-3 rounded-xl bg-white/90 border border-rosegold-300 text-cocoa-900 placeholder-cocoa-500/60 text-sm focus:outline-none focus:border-rosegold-500 focus:ring-2 focus:ring-rosegold-200 transition"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Блок 2: Выбор времени -->
+                    <div class="mb-7">
+                        <div class="flex items-baseline justify-between mb-3.5">
+                            <h2 class="font-serif text-2xl text-cocoa-900 font-semibold">
+                                2. Во сколько встречаемся?
+                            </h2>
+                            <span class="text-xs text-cocoa-500">20 декабря</span>
+                        </div>
+
+                        <div id="time-chips" class="flex flex-wrap gap-2.5">
+                            <!-- Чипсы времени рендерятся скриптом -->
+                        </div>
+
+                        <!-- Поле для своего времени -->
+                        <div id="custom-time-box" class="expand-box">
+                            <label for="custom-time-input" class="block text-xs text-cocoa-700 font-medium mb-1.5 pl-1">
+                                Выбери удобное время:
+                            </label>
+                            <input
+                                type="time"
+                                id="custom-time-input"
+                                value="19:30"
+                                class="w-full sm:w-48 px-4 py-2.5 rounded-xl bg-white/90 border border-rosegold-300 text-cocoa-900 text-sm focus:outline-none focus:border-rosegold-500 focus:ring-2 focus:ring-rosegold-200 transition"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Блок 3: Пожелание к вечеру в Discord -->
+                    <div class="mb-8">
+                        <label for="wish-input" class="block font-serif text-xl text-cocoa-900 font-semibold mb-2">
+                            3. Пожелания к нашему вечеру в Discord 🎧 <span class="text-sm font-sans font-normal text-cocoa-500">(необязательно)</span>
+                        </label>
+                        <textarea
+                            id="wish-input"
+                            rows="3"
+                            placeholder="Например: заварим вкусный чай, поставим уютный плейлист на фон или посмотрим что-то после игр..."
+                            class="w-full px-4 py-3 rounded-xl bg-white/85 border border-rosegold-300/80 text-cocoa-900 placeholder-cocoa-500/60 text-sm focus:outline-none focus:border-rosegold-500 focus:ring-2 focus:ring-rosegold-200 transition resize-none"
+                        ></textarea>
+                    </div>
+
+                    <!-- Кнопка подтверждения -->
+                    <div>
+                        <button
+                            id="confirm-btn"
+                            type="button"
+                            class="btn-rosegold w-full py-4 px-6 rounded-full font-semibold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer"
+                        >
+                            <span>Принять приглашение</span>
+                            <span class="text-lg animate-heartbeat">💖</span>
+                        </button>
+                        <p id="hint-text" class="text-center text-xs text-cocoa-500 mt-3 min-h-[1rem] transition-colors">
+                            Выбери игру и время, чтобы активировать свой билет
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ================= ЭКРАН 2: ПОДТВЕРЖДЁННЫЙ VIP-БИЛЕТ ================= -->
+            <section id="confirmed-view" class="ticket-shell rounded-[32px] p-2 sm:p-2.5 hidden">
+                <div class="ticket-inner-border rounded-[24px] px-5 py-7 sm:px-9 sm:py-9 relative overflow-hidden">
+
+                    <!-- Милые сердечки-украшения по уголкам рамки -->
+                    <span class="pointer-events-none select-none absolute top-3 left-3.5 text-rosegold-300/80 text-xs">♡</span>
+                    <span class="pointer-events-none select-none absolute top-3 right-3.5 text-rosegold-300/80 text-xs">♡</span>
+                    <span class="pointer-events-none select-none absolute bottom-3 left-3.5 text-rosegold-300/80 text-xs">✦</span>
+                    <span class="pointer-events-none select-none absolute bottom-3 right-3.5 text-rosegold-300/80 text-xs">✦</span>
+
+                    <!-- Верхняя строка статуса -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+                        <span class="stamp-badge px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase flex items-center gap-1.5">
+                            <span>🎀</span>
+                            <span>Забронировано с любовью</span>
+                        </span>
+                        <span class="text-xs font-mono text-rosegold-600 font-medium tracking-widest">
+                            LOVE-2012-VIP
+                        </span>
+                    </div>
+
+                    <!-- Милый декоративный бантик -->
+                    <div class="flex justify-center mb-2 animate-float-gentle">
+                        <svg class="w-14 h-9 text-rosegold-400 drop-shadow-sm" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M32 20C25 11 11 7 8 15C5 23 19 27 32 20Z" fill="#F7D9E0" stroke="#D4928B" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M32 20C39 11 53 7 56 15C59 23 45 27 32 20Z" fill="#F7D9E0" stroke="#D4928B" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M29 22C24 27 19 32 15 36" stroke="#D4928B" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M35 22C40 27 45 32 49 36" stroke="#D4928B" stroke-width="1.8" stroke-linecap="round"/>
+                            <circle cx="32" cy="20" r="4.5" fill="#E5B3A6" stroke="#C07A74" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+
+                    <!-- Заголовок подтверждённого билета -->
+                    <div class="text-center mb-6">
+                        <h2 class="font-serif text-4xl sm:text-5xl font-semibold rosegold-text leading-tight">
+                            Свидание подтверждено!
+                        </h2>
+                        <p class="text-cocoa-700 text-sm sm:text-base mt-2">
+                            Уже с нетерпением жду наш уютный вечер в Discord 🎧🌸
+                        </p>
+                        <p id="delivery-status" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cream-200/80 border border-rosegold-300/60 text-xs text-rosegold-600 font-medium mt-3">
+                            <span>💌</span>
+                            <span>Твой выбор уже улетел ко мне</span>
+                        </p>
+                    </div>
+
+                    <!-- Детали именного билета -->
+                    <div class="bg-white/75 border border-rosegold-300/60 rounded-2xl p-5 space-y-4 shadow-sm">
+                        <div class="flex items-center justify-between pb-3.5 border-b border-rosegold-200/80">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-widest text-cocoa-500 mb-0.5">Для кого • Место</div>
+                                <div class="font-serif text-2xl sm:text-3xl text-cocoa-900 font-semibold">Александра ❤️</div>
+                                <div class="text-xs text-rosegold-600 font-medium mt-0.5">Discord Date 🎧</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[11px] uppercase tracking-widest text-cocoa-500 mb-0.5">Дата и время</div>
+                                <div class="font-serif text-xl sm:text-2xl text-rosegold-600 font-bold">
+                                    20 декабря · <span id="confirmed-time">20:00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="text-[11px] uppercase tracking-widest text-cocoa-500 mb-2">Выбранные игры</div>
+                            <div id="confirmed-games" class="flex flex-wrap gap-2">
+                                <!-- Теги выбранных игр -->
+                            </div>
+                        </div>
+
+                        <!-- Пожелание (отображается, только если заполнено) -->
+                        <div id="confirmed-wish-wrapper" class="hidden pt-3 border-t border-rosegold-200/80">
+                            <div class="text-[11px] uppercase tracking-widest text-cocoa-500 mb-1">Пожелание к вечеру</div>
+                            <p id="confirmed-wish" class="text-sm text-cocoa-800 italic font-serif text-base"></p>
+                        </div>
+                    </div>
+
+                    <!-- Линия отрыва -->
+                    <div class="ticket-divider">
+                        <div class="ticket-notch-left"></div>
+                        <div class="ticket-notch-right"></div>
+                    </div>
+
+                    <!-- Декоративный штрих-код -->
+                    <div class="flex flex-col items-center justify-center mb-6">
+                        <svg class="w-full max-w-[270px] h-12 text-cocoa-800/80" viewBox="0 0 260 48" fill="currentColor" aria-label="Штрих-код билета">
+                            <rect x="4" y="4" width="3" height="40" rx="1"/>
+                            <rect x="10" y="4" width="1.5" height="40" rx="0.5"/>
+                            <rect x="15" y="4" width="4" height="40" rx="1"/>
+                            <rect x="23" y="4" width="2" height="40" rx="1"/>
+                            <rect x="28" y="4" width="1.5" height="40" rx="0.5"/>
+                            <rect x="34" y="4" width="5" height="40" rx="1"/>
+                            <rect x="42" y="4" width="2" height="40" rx="1"/>
+                            <rect x="48" y="4" width="3" height="40" rx="1"/>
+                            <rect x="55" y="4" width="1.5" height="40" rx="0.5"/>
+                            <rect x="60" y="4" width="4" height="40" rx="1"/>
+                            <rect x="68" y="4" width="2" height="40" rx="1"/>
+                            <rect x="74" y="4" width="3.5" height="40" rx="1"/>
+                            <rect x="82" y="4" width="1.5" height="40" rx="0.5"/>
+                            <rect x="87" y="4" width="2.5" height="40" rx="1"/>
+                            <rect x="94" y="4" width="5" height="40" rx="1"/>
+                            <rect x="103" y="4" width="2" height="40" rx="1"/>
+                            <rect x="109" y="4" width="1.5" height="40" rx="0.5"/>
+                            <!-- Сердечко в центре штрих-кода -->
+                            <path d="M130 34.5l-1.45-1.32C123.4 28.36 120 25.28 120 21.5 120 18.42 122.42 16 125.5 16c1.74 0 3.41.81 4.5 2.09C131.09 16.81 132.76 16 134.5 16 137.58 16 140 18.42 140 21.5c0 3.78-3.4 6.86-8.55 11.69L130 34.5z" fill="#C47D77"/>
+                            <rect x="150" y="4" width="3" height="40" rx="1"/>
+                            <rect x="157" y="4" width="1.5" height="40" rx="0.5"/>
+                            <rect x="162" y="4" width="4.5" height="40" rx="1"/>
+                            <rect x="170" y="4" width="2" height="40" rx="1"/>
+                            <rect x="176" y="4" width="3" height="40" rx="1"/>
+                            <rect x="183" y="4" width="1.5" height="40" rx="0.5"/>
+                            <rect x="189" y="4" width="5" height="40" rx="1"/>
+                            <rect x="198" y="4" width="2" height="40" rx="1"/>
+                            <rect x="204" y="4" width="3.5" height="40" rx="1"/>
+                            <rect x="211" y="4" width="1.5" height="40" rx="0.5"/>
+                            <rect x="217" y="4" width="4" height="40" rx="1"/>
+                            <rect x="225" y="4" width="2" height="40" rx="1"/>
+                            <rect x="231" y="4" width="1.5" height="40" rx="0.5"/>
+                            <rect x="236" y="4" width="4" height="40" rx="1"/>
+                            <rect x="244" y="4" width="2.5" height="40" rx="1"/>
+                            <rect x="251" y="4" width="4" height="40" rx="1"/>
+                        </svg>
+                        <span class="text-[11px] font-mono tracking-[0.28em] text-cocoa-500 mt-2">
+                            LOVE-2012-VIP
+                        </span>
+                    </div>
+
+                    <!-- Милая завершающая записка и кнопка редактирования -->
+                    <div class="space-y-4">
+                        <div class="rounded-2xl bg-gradient-to-r from-cream-200/75 via-white/80 to-cream-200/75 border border-rosegold-300/50 px-5 py-4 text-center shadow-sm">
+                            <p class="font-serif italic text-lg sm:text-xl text-cocoa-800 leading-snug">
+                                «До встречи завтра в Discord, Александра! Бери вкусный чай и хорошее настроение» <span class="not-italic">🍓✨</span>
+                            </p>
+                        </div>
+
+                        <div class="text-center pt-1">
+                            <button
+                                id="edit-btn"
+                                type="button"
+                                class="btn-soft inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer"
+                            >
+                                <span>Изменить выбор</span>
+                                <span>✏️</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        /* ============================================================
+           НАСТРОЙКИ ПОЛУЧЕНИЯ ОТВЕТА (FORMSPREE + TELEGRAM)
+           ============================================================ */
+        const CONFIG = {
+            formspreeUrl: "https://formspree.io/f/xvkrbyjj", // Ответ автоматически придёт на почту через Formspree
+            telegramBotToken: "",                            // Опционально: токен бота
+            telegramChatId: "",                              // Опционально: ваш Telegram Chat ID
+            telegramUsername: ""                             // Опционально: ваш username в Telegram без @
+        };
+
+        /* ============================================================
+           ДАННЫЕ И СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+           ============================================================ */
+        const GAMES = [
+            { id: 'casino', emoji: '🎰', name: 'Казино с друзьями', desc: 'Азарт, смех и удача' },
+            { id: 'house-flipper', emoji: '🏡', name: 'Хаус Флиппер', desc: 'Уютный ремонт вместе' },
+            { id: 'phasmophobia', emoji: '👻', name: 'Фазмафобия', desc: 'Пощекотать нервы' },
+            { id: 'it-takes-two', emoji: '💞', name: 'It Takes Two', desc: 'Романтичное приключение' },
+            { id: 'rv-there-yet', emoji: '🚐', name: 'RV There Yet', desc: 'Весёлое путешествие' },
+            { id: 'custom', emoji: '✨', name: 'Своя игра на выбор', desc: 'Впиши любую игру сама' }
+        ];
+
+        const TIME_SLOTS = ['17:00', '18:00', '19:00', '20:00', '21:00', '22:00', 'custom'];
+
+        const state = {
+            selectedGames: new Set(),
+            customGameText: '',
+            selectedTime: null,
+            customTimeText: '19:30',
+            wishText: ''
+        };
+
+        /* ============================================================
+           ЭЛЕМЕНТЫ DOM
+           ============================================================ */
+        const selectionView = document.getElementById('selection-view');
+        const confirmedView = document.getElementById('confirmed-view');
+        const gamesGrid = document.getElementById('games-grid');
+        const customGameBox = document.getElementById('custom-game-box');
+        const customGameInput = document.getElementById('custom-game-input');
+        const timeChipsContainer = document.getElementById('time-chips');
+        const customTimeBox = document.getElementById('custom-time-box');
+        const customTimeInput = document.getElementById('custom-time-input');
+        const wishInput = document.getElementById('wish-input');
+        const confirmBtn = document.getElementById('confirm-btn');
+        const hintText = document.getElementById('hint-text');
+
+        const confirmedTimeEl = document.getElementById('confirmed-time');
+        const confirmedGamesEl = document.getElementById('confirmed-games');
+        const confirmedWishWrapper = document.getElementById('confirmed-wish-wrapper');
+        const confirmedWishEl = document.getElementById('confirmed-wish');
+        const deliveryStatusEl = document.getElementById('delivery-status');
+        const editBtn = document.getElementById('edit-btn');
+
+        const toastEl = document.getElementById('toast');
+        const toastIconEl = document.getElementById('toast-icon');
+        const toastTextEl = document.getElementById('toast-text');
+        let toastTimer = null;
+
+        /* ============================================================
+           УВЕДОМЛЕНИЯ (TOAST)
+           ============================================================ */
+        function showToast(text, icon = '✨') {
+            toastIconEl.textContent = icon;
+            toastTextEl.textContent = text;
+            toastEl.classList.remove('opacity-0', '-translate-y-3');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+                toastEl.classList.add('opacity-0', '-translate-y-3');
+            }, 3000);
+        }
+
+        /* ============================================================
+           РЕНДЕР КАРТОЧЕК ИГР И ЧИПСОВ ВРЕМЕНИ
+           ============================================================ */
+        function renderGames() {
+            gamesGrid.innerHTML = '';
+            GAMES.forEach(game => {
+                const isSelected = state.selectedGames.has(game.id);
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `game-card text-left p-3.5 rounded-2xl flex items-start gap-3 relative cursor-pointer ${isSelected ? 'selected' : ''}`;
+                card.innerHTML = `
+                    <span class="text-2xl leading-none mt-0.5 select-none">${game.emoji}</span>
+                    <div class="flex-1 min-w-0 pr-5">
+                        <div class="font-medium text-cocoa-900 text-sm leading-snug">${game.name}</div>
+                        <div class="text-xs text-cocoa-500 mt-0.5 leading-snug">${game.desc}</div>
+                    </div>
+                    <span class="check-badge absolute top-3 right-3 w-5 h-5 rounded-full bg-rosegold-500 text-white text-[11px] flex items-center justify-center shadow-sm">✓</span>
+                `;
+
+                card.addEventListener('click', () => {
+                    if (state.selectedGames.has(game.id)) {
+                        state.selectedGames.delete(game.id);
+                    } else {
+                        state.selectedGames.add(game.id);
+                    }
+                    card.classList.toggle('selected', state.selectedGames.has(game.id));
+
+                    if (game.id === 'custom') {
+                        const open = state.selectedGames.has('custom');
+                        customGameBox.classList.toggle('open', open);
+                        if (open) {
+                            setTimeout(() => customGameInput.focus(), 200);
+                        }
+                    }
+                    updateHint();
+                });
+
+                gamesGrid.appendChild(card);
+            });
+        }
+
+        function renderTimeChips() {
+            timeChipsContainer.innerHTML = '';
+            TIME_SLOTS.forEach(slot => {
+                const isCustom = slot === 'custom';
+                const isSelected = state.selectedTime === slot;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `time-chip px-4 py-2 rounded-full text-sm cursor-pointer ${isSelected ? 'selected' : ''}`;
+                btn.textContent = isCustom ? 'Своё время 🕰️' : slot;
+
+                btn.addEventListener('click', () => {
+                    state.selectedTime = slot;
+                    customTimeBox.classList.toggle('open', isCustom);
+                    renderTimeChips();
+                    if (isCustom) {
+                        setTimeout(() => customTimeInput.focus(), 200);
+                    }
+                    updateHint();
+                });
+
+                timeChipsContainer.appendChild(btn);
+            });
+        }
+
+        /* ============================================================
+           ОБРАБОТКА ВВОДА И СБОРКА ИТОГОВЫХ ДАННЫХ
+           ============================================================ */
+        customGameInput.addEventListener('input', (e) => {
+            state.customGameText = e.target.value;
+            updateHint();
+        });
+
+        customTimeInput.addEventListener('input', (e) => {
+            state.customTimeText = e.target.value;
+            updateHint();
+        });
+
+        wishInput.addEventListener('input', (e) => {
+            state.wishText = e.target.value;
+        });
+
+        function getFinalGamesList() {
+            const list = [];
+            GAMES.forEach(game => {
+                if (state.selectedGames.has(game.id)) {
+                    if (game.id === 'custom') {
+                        const trimmed = state.customGameText.trim();
+                        if (trimmed) {
+                            list.push(`✨ ${trimmed}`);
+                        }
+                    } else {
+                        list.push(`${game.emoji} ${game.name}`);
+                    }
+                }
+            });
+            return list;
+        }
+
+        function getFinalTime() {
+            if (!state.selectedTime) return '';
+            if (state.selectedTime === 'custom') {
+                return state.customTimeText ? state.customTimeText.trim() : '';
+            }
+            return state.selectedTime;
+        }
+
+        function buildResponseMessage() {
+            const games = getFinalGamesList();
+            const time = getFinalTime();
+            const wish = state.wishText.trim();
+
+            let msg = `Я принимаю приглашение на игровое свидание в Discord! ❤️🎧\n`;
+            msg += `🌸 Гостья: Александра\n`;
+            msg += `📅 Завтра, 20 декабря в ${time}\n`;
+            msg += `🎮 Поиграем в: ${games.join(', ')}`;
+            if (wish) {
+                msg += `\n💭 Пожелания к вечеру: ${wish}`;
+            }
+            msg += `\n🎟️ Билет: LOVE-2012-VIP`;
+            return msg;
+        }
+
+        function updateHint() {
+            const games = getFinalGamesList();
+            const time = getFinalTime();
+
+            if (games.length > 0 && time) {
+                hintText.textContent = `Всё готово! Нажми на кнопку, чтобы забронировать ${time} ✨`;
+                hintText.classList.remove('text-cocoa-500');
+                hintText.classList.add('text-rosegold-600');
+            } else if (games.length > 0 && !time) {
+                hintText.textContent = 'Осталось выбрать удобное время на завтра 🕰️';
+                hintText.classList.remove('text-rosegold-600');
+                hintText.classList.add('text-cocoa-500');
+            } else if (games.length === 0 && time) {
+                hintText.textContent = 'Осталось выбрать хотя бы одну игру 🎮';
+                hintText.classList.remove('text-rosegold-600');
+                hintText.classList.add('text-cocoa-500');
+            } else {
+                hintText.textContent = 'Выбери игру и время, чтобы активировать свой билет';
+                hintText.classList.remove('text-rosegold-600');
+                hintText.classList.add('text-cocoa-500');
+            }
+        }
+
+        /* ============================================================
+           ТИХАЯ ОТПРАВКА ОТВЕТА АВТОРУ (FORMSPREE / TELEGRAM BOT)
+           ============================================================ */
+        async function notifyAuthorSilently() {
+            const games = getFinalGamesList();
+            const time = getFinalTime();
+            const wish = state.wishText.trim();
+            const textMessage = buildResponseMessage();
+            let sentSuccessfully = false;
+
+            // 1. Отправка в Formspree
+            if (CONFIG.formspreeUrl && CONFIG.formspreeUrl.trim() !== '') {
+                try {
+                    const response = await fetch(CONFIG.formspreeUrl.trim(), {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            "Получатель": "Александра",
+                            "Дата": "20 декабря",
+                            "Время": time,
+                            "Выбранные игры": games.join(', '),
+                            "Пожелания к вечеру": wish || "Без особых пожеланий",
+                            "Формат": "Discord Date",
+                            "Билет": "LOVE-2012-VIP"
+                        })
+                    });
+                    if (response.ok) {
+                        sentSuccessfully = true;
+                    }
+                } catch (err) {
+                    console.warn('Formspree: не удалось отправить уведомление', err);
+                }
+            }
+
+            // 2. Отправка через Telegram Bot API (если указаны токен и Chat ID)
+            if (CONFIG.telegramBotToken && CONFIG.telegramChatId) {
+                try {
+                    const tgUrl = `https://api.telegram.org/bot${CONFIG.telegramBotToken.trim()}/sendMessage`;
+                    const tgRes = await fetch(tgUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: CONFIG.telegramChatId.trim(),
+                            text: `💌 Новый ответ на приглашение!\n\n${textMessage}`
+                        })
+                    });
+                    if (tgRes.ok) {
+                        sentSuccessfully = true;
+                    }
+                } catch (err) {
+                    console.warn('Telegram Bot: не удалось отправить уведомление', err);
+                }
+            }
+
+            return sentSuccessfully;
+        }
+
+        /* ============================================================
+           ПОДТВЕРЖДЕНИЕ, КОПИРОВАНИЕ И ОТПРАВКА В TELEGRAM
+           ============================================================ */
+        confirmBtn.addEventListener('click', async () => {
+            const hasOnlyEmptyCustom = state.selectedGames.size === 1 && state.selectedGames.has('custom') && !state.customGameText.trim();
+            const games = getFinalGamesList();
+            const time = getFinalTime();
+            const wish = state.wishText.trim();
+
+            if (hasOnlyEmptyCustom) {
+                showToast('Напиши название своей игры ✨', '💭');
+                customGameInput.focus();
+                return;
+            }
+            if (games.length === 0) {
+                showToast('Выбери хотя бы одну игру для нашего вечера', '🎮');
+                return;
+            }
+            if (!time) {
+                showToast('Выбери удобное время на завтра', '🕰️');
+                return;
+            }
+
+            // Показываем короткий статус оформления на кнопке
+            const originalBtnHtml = confirmBtn.innerHTML;
+            confirmBtn.disabled = true;
+            confirmBtn.classList.add('opacity-85', 'cursor-wait');
+            confirmBtn.innerHTML = `<span>Оформляем билет...</span><span>✨</span>`;
+
+            // Отправляем ответ на Formspree (при любой ошибке всё равно переходим к билету)
+            const sentOk = await notifyAuthorSilently();
+
+            // Возвращаем кнопку в исходное состояние
+            confirmBtn.disabled = false;
+            confirmBtn.classList.remove('opacity-85', 'cursor-wait');
+            confirmBtn.innerHTML = originalBtnHtml;
+
+            // Заполняем подтверждённый билет
+            confirmedTimeEl.textContent = time;
+            confirmedGamesEl.innerHTML = '';
+            games.forEach(gameLabel => {
+                const tag = document.createElement('span');
+                tag.className = 'px-3.5 py-1.5 rounded-xl bg-cream-200/80 border border-rosegold-300/70 text-cocoa-900 text-sm font-medium';
+                tag.textContent = gameLabel;
+                confirmedGamesEl.appendChild(tag);
+            });
+
+            if (wish) {
+                confirmedWishEl.textContent = `«${wish}»`;
+                confirmedWishWrapper.classList.remove('hidden');
+            } else {
+                confirmedWishWrapper.classList.add('hidden');
+            }
+
+            if (sentOk) {
+                deliveryStatusEl.classList.remove('hidden');
+            } else {
+                deliveryStatusEl.classList.add('hidden');
+            }
+
+            // Переключаем экраны
+            selectionView.classList.add('hidden');
+            confirmedView.classList.remove('hidden');
+            confirmedView.classList.add('fade-in-up');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Запускаем салют из розовых и золотых сердечек/лепестков
+            launchConfetti();
+        });
+
+        editBtn.addEventListener('click', () => {
+            confirmedView.classList.add('hidden');
+            selectionView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ============================================================
+           ФОНОВАЯ АНИМАЦИЯ (ПАРЯЩИЕ СЕРДЕЧКИ, ЗВЁЗДОЧКИ И БОКЕ)
+           ============================================================ */
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let bgParticles = [];
+
+        function resizeCanvases() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function createBgParticle() {
+            const types = ['bokeh', 'heart', 'sparkle'];
+            const type = types[Math.floor(Math.random() * types.length)];
+            return {
+                x: Math.random() * bgCanvas.width,
+                y: Math.random() * bgCanvas.height,
+                size: type === 'bokeh' ? 6 + Math.random() * 14 : 5 + Math.random() * 7,
+                speedY: -0.15 - Math.random() * 0.35,
+                speedX: (Math.random() - 0.5) * 0.25,
+                alpha: 0.18 + Math.random() * 0.38,
+                type,
+                phase: Math.random() * Math.PI * 2
+            };
+        }
+
+        function drawSparkle(ctx, x, y, size, color, alpha) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.translate(x, y);
+            ctx.beginPath();
+            for (let i = 0; i < 4; i++) {
+                ctx.rotate(Math.PI / 2);
+                ctx.moveTo(0, -size);
+                ctx.quadraticCurveTo(size * 0.18, -size * 0.18, size, 0);
+                ctx.quadraticCurveTo(size * 0.18, size * 0.18, 0, size);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawHeart(ctx, x, y, size, color, alpha) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.translate(x, y);
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(0, topCurveHeight);
+            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+            ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.2, 0, size);
+            ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.2, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+            bgParticles.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.phase) * 0.15;
+                p.phase += 0.015;
+
+                if (p.y < -30) {
+                    p.y = bgCanvas.height + 20;
+                    p.x = Math.random() * bgCanvas.width;
+                }
+                if (p.x < -30) p.x = bgCanvas.width + 20;
+                if (p.x > bgCanvas.width + 30) p.x = -20;
+
+                if (p.type === 'bokeh') {
+                    bgCtx.save();
+                    bgCtx.globalAlpha = p.alpha * 0.55;
+                    bgCtx.fillStyle = '#FFFFFF';
+                    bgCtx.beginPath();
+                    bgCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    bgCtx.fill();
+                    bgCtx.restore();
+                } else if (p.type === 'heart') {
+                    drawHeart(bgCtx, p.x, p.y, p.size, '#D4928B', p.alpha);
+                } else {
+                    const twinkle = p.alpha * (0.6 + 0.4 * Math.sin(p.phase * 2));
+                    drawSparkle(bgCtx, p.x, p.y, p.size * 0.55, '#E5B3A6', twinkle);
+                }
+            });
+
+            requestAnimationFrame(animateBg);
+        }
+
+        /* ============================================================
+           ПРАЗДНИЧНОЕ КОНФЕТТИ ИЗ СЕРДЕЧЕК И ЛЕПЕСТКОВ
+           ============================================================ */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiAnimating = false;
+
+        function launchConfetti() {
+            const colors = ['#D4928B', '#E5B3A6', '#F3D5CF', '#C07A74', '#FFFDFB', '#F2B8C6'];
+            confettiPieces = [];
+            for (let i = 0; i < 85; i++) {
+                confettiPieces.push({
+                    x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+                    y: confettiCanvas.height * 0.45,
+                    vx: (Math.random() - 0.5) * 11,
+                    vy: -6 - Math.random() * 9,
+                    gravity: 0.22 + Math.random() * 0.1,
+                    size: 7 + Math.random() * 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * Math.PI * 2,
+                    rotationSpeed: (Math.random() - 0.5) * 0.18,
+                    alpha: 1,
+                    isHeart: Math.random() > 0.35
+                });
+            }
+            if (!confettiAnimating) {
+                confettiAnimating = true;
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiPieces.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= 0.99;
+                p.rotation += p.rotationSpeed;
+                if (p.y > confettiCanvas.height * 0.7) {
+                    p.alpha -= 0.018;
+                }
+
+                if (p.alpha > 0) {
+                    confettiCtx.save();
+                    confettiCtx.translate(p.x, p.y);
+                    confettiCtx.rotate(p.rotation);
+                    if (p.isHeart) {
+                        drawHeart(confettiCtx, 0, -p.size / 2, p.size, p.color, Math.max(0, p.alpha));
+                    } else {
+                        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+                        confettiCtx.fillStyle = p.color;
+                        confettiCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                    }
+                    confettiCtx.restore();
+                }
+            });
+
+            confettiPieces = confettiPieces.filter(p => p.alpha > 0 && p.y < confettiCanvas.height + 40);
+            if (confettiPieces.length > 0) {
+                requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimating = false;
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        /* ============================================================
+           ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+           ============================================================ */
+        window.addEventListener('resize', resizeCanvases);
+
+        window.onload = function () {
+            resizeCanvases();
+            bgParticles = Array.from({ length: 34 }, createBgParticle);
+            renderGames();
+            renderTimeChips();
+            updateHint();
+            animateBg();
+        };
+    </script>
+</body>
+</html>
